@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арты лостену</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#16161a;--mut:#9a9aa3;--line:#eeeef2;--soft:#f5f5f8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#ffb4c8,#b9a6ff,#9fd8ff);z-index:50}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0 20px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform;pointer-events:none}
+.b1{width:46vmax;height:46vmax;background:#ffd3e0;top:-12%;left:-10%;animation:f1 18s ease-in-out infinite}
+.b2{width:40vmax;height:40vmax;background:#d6ccff;bottom:-18%;right:-8%;animation:f2 22s ease-in-out infinite}
+.b3{width:30vmax;height:30vmax;background:#c8ecff;top:30%;left:45%;animation:f3 26s ease-in-out infinite}
+@keyframes f1{50%{translate:12vw 10vh;scale:1.15}}
+@keyframes f2{50%{translate:-10vw -12vh;scale:.9}}
+@keyframes f3{50%{translate:-18vw 8vh;scale:1.25}}
+.hero>*:not(.blob){position:relative;z-index:2}
+.eyebrow{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--mut);margin-bottom:28px;opacity:0;animation:up 1s .2s forwards}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(64px,17vw,230px);line-height:.9;letter-spacing:-.04em}
+h1 .w{display:block;overflow:hidden;padding:.04em .1em .1em}
+h1 .w:nth-child(2){font-style:italic;font-weight:300;background:linear-gradient(100deg,#ff7fa8,#9a7bff 50%,#4fb6ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:-.08em}
+h1 .c{display:inline-block;transform:translateY(110%) rotate(6deg);animation:ch .95s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ch{to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sub{margin-top:34px;color:var(--mut);font-size:15px;letter-spacing:.08em;opacity:0;animation:up 1s 1.4s forwards}
+.scroll{position:absolute;bottom:34px;left:50%;translate:-50% 0;width:1px;height:64px;background:var(--line);overflow:hidden;opacity:0;animation:up 1s 1.8s forwards}
+.scroll::after{content:"";position:absolute;inset:0;background:var(--ink);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 30s linear infinite;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(22px,3.4vw,40px);color:var(--ink)}
+.mq span{margin:0 28px;color:#b9a6ff}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* gallery */
+main{max-width:1400px;margin:0 auto;padding:100px 22px 60px}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:48px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.head h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,4vw,48px);letter-spacing:-.02em}
+.head h2 em{color:var(--mut)}
+.head small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.grid{column-count:3;column-gap:22px}
+@media(max-width:900px){.grid{column-count:2}}
+@media(max-width:540px){.grid{column-count:1}}
+.item{position:relative;break-inside:avoid;margin-bottom:22px;border-radius:10px;overflow:hidden;background:var(--soft);cursor:pointer;
+ opacity:0;transform:translateY(60px) scale(.96);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transition-delay:var(--d,0s)}
+.item.in{opacity:1;transform:none}
+.item.in.tilt{transition:transform .15s ease-out,box-shadow .5s;transition-delay:0s}
+.item:hover{box-shadow:0 30px 70px -20px rgba(120,100,200,.35)}
+.item img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.96)}
+.item:hover img{transform:scale(1.07);filter:saturate(1.1)}
+.item .n{position:absolute;left:16px;bottom:12px;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:#fff;mix-blend-mode:difference;opacity:0;transform:translateY(10px);transition:.5s}
+.item:hover .n{opacity:1;transform:none}
+.state{text-align:center;color:var(--mut);padding:60px 20px;line-height:1.8}
+.state code{background:var(--soft);padding:2px 8px;border-radius:5px;font-size:13px}
+footer{text-align:center;padding:60px 20px 80px;color:var(--mut);font-size:12px;letter-spacing:.35em;text-transform:uppercase}
+footer b{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:34px;letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:10px}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .35s,height .35s,background .35s;display:none;align-items:center;justify-content:center;font-size:11px;letter-spacing:.1em;color:transparent}
+.cur.big{width:84px;height:84px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.cur{display:flex}.item,.lb button{cursor:none}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:56px 70px;opacity:0;pointer-events:none;transition:opacity .5s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 40px 90px -30px rgba(80,60,160,.4);transform:scale(.9);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.lb.open img{transform:none}
+.lb button{position:absolute;background:none;border:0;color:var(--ink);font-size:38px;font-weight:200;padding:18px;opacity:.45;transition:.3s}
+.lb button:hover{opacity:1}
+.lb .x{top:8px;right:14px}.lb .p{left:4px;top:50%;translate:0 -50%}.lb .nx{right:4px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:20px;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.35em;color:var(--mut)}
+@media(max-width:600px){.lb{padding:60px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="cur" id="cur">смотреть</div>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="eyebrow">коллекция работ</div>
+  <h1 id="t"><span class="w">Арты</span><span class="w">лостену</span></h1>
+  <p class="sub">рисунки, скетчи и всё, что получилось красиво</p>
+  <div class="scroll"></div>
+</section>
+
+<div class="mq"><div id="mq"></div></div>
+
+<main>
+  <div class="head"><h2>Галерея <em id="cnt"></em></h2><small>листай вниз</small></div>
+  <div id="grid" class="grid"></div>
+  <div id="state" class="state">Загружаю…</div>
+</main>
+
+<footer><b>лостену</b>спасибо, что заглянули</footer>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="Закрыть">×</button>
+  <button class="p" aria-label="Назад">‹</button>
+  <img id="li" alt="">
+  <button class="nx" aria-label="Вперёд">›</button>
+  <div class="ct" id="ct"></div>
+</div>
+
+<script>
+/* Если сайт не на имя.github.io/репо — впиши owner и repo вручную */
+const CONFIG={owner:"",repo:"",folder:"images",branch:""};
+
+const $=s=>document.getElementById(s), EXT=/\.(jpe?g|png|gif|webp|avif|bmp)$/i;
+/* заголовок по буквам */
+document.querySelectorAll('#t .w').forEach((w,wi)=>{
+  const s=w.textContent;w.textContent='';
+  [...s].forEach((ch,i)=>{const c=document.createElement('span');c.className='c';c.textContent=ch;c.style.animationDelay=(.3+wi*.35+i*.07)+'s';w.appendChild(c)});
+});
+/* бегущая строка */
+$('mq').innerHTML=Array(8).fill('<span>✦</span>арты лостену<span>✦</span>рисую с любовью').join('');
+/* прогресс скролла */
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* параллакс блобов + курсор */
+const cur=$('cur'),blobs=[...document.querySelectorAll('.blob')];let mx=0,my=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  blobs.forEach((b,i)=>b.style.transform=`translate(${x*(i+1)*-40}px,${y*(i+1)*-40}px)`)});
+(function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+
+/* галерея */
+const grid=$('grid'),state=$('state');let urls=[],idx=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+
+function detect(){let{owner,repo}=CONFIG;const h=location.hostname;
+  if(!owner&&h.endsWith('.github.io'))owner=h.split('.')[0];
+  if(!repo){const s=location.pathname.split('/').filter(Boolean)[0];repo=s&&!s.includes('.')?s:(owner?owner+'.github.io':'')}
+  return{owner,repo}}
+
+async function load(){
+  const{owner,repo}=detect();
+  if(!owner||!repo){state.innerHTML='Укажи <code>owner</code> и <code>repo</code> в блоке CONFIG в <code>index.html</code>.';return}
+  try{
+    const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.folder}${CONFIG.branch?'?ref='+CONFIG.branch:''}`);
+    if(!r.ok)throw 0;
+    const f=(await r.json()).filter(x=>x.type==='file'&&EXT.test(x.name)).sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true}));
+    if(!f.length){state.innerHTML='Пока пусто. Загрузи первый арт в папку <code>'+CONFIG.folder+'</code>.';return}
+    state.remove();urls=f.map(x=>x.download_url);$('cnt').textContent='('+f.length+')';
+    f.forEach((x,i)=>{
+      const d=document.createElement('div');d.className='item';d.style.setProperty('--d',(i%3)*.12+'s');
+      const im=new Image();im.loading='lazy';im.alt=x.name;im.src=x.download_url;im.onerror=()=>d.remove();
+      const n=document.createElement('span');n.className='n';n.textContent=String(i+1).padStart(2,'0');
+      d.append(im,n);d.onclick=()=>show(i);grid.appendChild(d);io.observe(d);
+      /* 3D-наклон */
+      d.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=d.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+        d.classList.add('tilt');d.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) scale(1.015)`});
+      d.addEventListener('pointerleave',()=>{d.style.transform='';setTimeout(()=>d.classList.remove('tilt'),150)});
+      d.addEventListener('pointerenter',()=>cur.classList.add('big'));
+      d.addEventListener('pointerleave',()=>cur.classList.remove('big'));
+    });
+  }catch(e){state.innerHTML='Не удалось загрузить арты. Репозиторий должен быть публичным, а в нём — папка <code>'+CONFIG.folder+'</code>.'}
+}
+
+/* лайтбокс */
+const lb=$('lb'),li=$('li');
+function set(i){idx=(i+urls.length)%urls.length;li.style.opacity=0;setTimeout(()=>{li.src=urls[idx];li.onload=()=>li.style.opacity=1},150);$('ct').textContent=String(idx+1).padStart(2,'0')+' / '+String(urls.length).padStart(2,'0')}
+function show(i){cur.classList.remove('big');lb.classList.add('open');li.style.opacity=1;li.src=urls[i];idx=i;$('ct').textContent=String(i+1).padStart(2,'0')+' / '+String(urls.length).padStart(2,'0');document.body.style.overflow='hidden'}
+function hide(){lb.classList.remove('open');document.body.style.overflow=''}
+lb.addEventListener('click',e=>{if(e.target===lb)hide()});
+lb.querySelector('.x').onclick=hide;
+lb.querySelector('.p').onclick=e=>{e.stopPropagation();set(idx-1)};
+lb.querySelector('.nx').onclick=e=>{e.stopPropagation();set(idx+1)};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')set(idx-1);if(e.key==='ArrowRight')set(idx+1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)set(idx+(d<0?1:-1))});
+load();
+</script>
+</body>
+</html>
