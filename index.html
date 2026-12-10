@@ -60,6 +60,40 @@ footer{max-width:1200px;margin:0 auto;padding:30px 28px 60px;border-top:1px soli
 .lb .arr:hover{opacity:1}
 .lb .x{top:8px;right:12px}.lb .p{left:4px;top:50%;translate:0 -50%}.lb .nx{right:4px;top:50%;translate:0 -50%}
 @media(max-width:600px){.lb{padding:56px 12px 86px}}
+/* обои, рамки, стикеры */
+body{position:relative}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{z-index:-2;background-image:var(--wp,none);background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s}
+html.wp body::before{opacity:1}
+body::after{z-index:-1;background:rgba(255,255,255,.25)}
+header h1,header p,.cnt{text-shadow:0 0 22px #fff,0 0 8px rgba(255,255,255,.9)}
+header p{color:#3f3f46}
+h1 .w:last-child{color:#6b6b78}
+.state{background:rgba(255,255,255,.88);border-radius:14px;padding:22px;text-align:center}
+footer{color:#3f3f46;text-shadow:0 0 12px #fff;border-top-color:rgba(255,255,255,.7)}
+figure{filter:drop-shadow(0 12px 22px rgba(90,70,150,.2))}
+.frame{position:relative;background:#fff;padding:12px 12px 4px;border-radius:20px}
+.frame::before{content:"";position:absolute;inset:5px;border:1px solid #e4def5;border-radius:16px;pointer-events:none}
+.frame::after{content:"✦";position:absolute;top:-10px;right:22px;font-size:16px;line-height:1;color:#b9a2ff;background:#fff;padding:0 5px;border-radius:50%}
+figcaption{padding:0 10px 8px}
+.fx1 .frame{border-radius:140px 140px 22px 22px;padding-top:16px}
+.fx1 .frame::before{inset:6px;border-radius:134px 134px 17px 17px}
+.fx1 .im{border-radius:124px 124px 8px 8px}
+.fx1 .frame::after{top:auto;bottom:-10px;right:auto;left:24px}
+.fx2 .frame{border-radius:0;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.fx2 .frame::before{border-radius:0;inset:6px}
+.fx2 .frame::after{display:none}
+#stk{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.stk{position:absolute;translate:-50% 0;user-select:none;-webkit-user-drag:none;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+@keyframes bob{50%{transform:translateY(-8px)}}
+body.edit .stk{pointer-events:auto;cursor:grab;touch-action:none;animation:none;outline:1.5px dashed transparent;outline-offset:4px}
+body.edit .stk.sel{outline-color:#9a7bff}
+#tb{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:40;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;padding:8px;border-radius:16px;box-shadow:0 10px 40px rgba(60,40,120,.28);max-width:96vw}
+#tb button{border:1px solid #e5e0f3;background:#faf9ff;color:#18181b;font:400 13px Manrope,sans-serif;padding:10px 12px;border-radius:10px;cursor:pointer}
+#tb .pri{background:#18181b;color:#fff;border-color:#18181b}
+#tr{position:fixed;left:0;right:0;bottom:118px;z-index:40;display:none;gap:10px;overflow-x:auto;padding:10px 14px;background:rgba(255,255,255,.96);font-size:13px;color:#52525b}
+#tr.on{display:flex}
+#tr img{height:72px;width:auto;border-radius:8px;cursor:pointer;flex:none}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -89,7 +123,7 @@ footer{max-width:1200px;margin:0 auto;padding:30px 28px 60px;border-top:1px soli
 
 <script>
 /* Если сайт не на имя.github.io/репо — впиши owner и repo вручную */
-const CONFIG={owner:"Lostenoff-creator",repo:"LostenArts",folder:"images",branch:""};
+const CONFIG={owner:"lostenoff-creator",repo:"LostenArts",folder:"images",branch:"",wallpaper:"wallpaper.jpg"};
 /* Общий счётчик лайков (по желанию): впиши данные Supabase. Пусто = лайки только на устройстве зрителя */
 const SB={url:"https://duhoslvnpvsuhmxdrqpe.supabase.co",key:"sb_publishable_1MbQ9E7lkv-omscurTdnaw_1iZgLanm"};
 
@@ -149,7 +183,7 @@ async function load(){
       const l=document.createElement('span');l.textContent=it.n;if(it.by){const b=document.createElement('b');b.textContent=it.by;l.appendChild(b)}
       const lk=document.createElement('button');lk.className='lk';lk.dataset.i=i;lk.setAttribute('aria-label','Нравится');lk.innerHTML=HEART;
       lk.onclick=e=>{e.stopPropagation();toggle(i,lk)};
-      c.append(l,lk);fg.append(w,c);fg.onclick=()=>show(i);grid.appendChild(fg);io.observe(fg);sync(i)});
+      c.append(l,lk);const fr=document.createElement('div');fr.className='frame';fr.append(w,c);fg.className='fx'+(i%3);fg.append(fr);fg.onclick=()=>show(i);grid.appendChild(fg);io.observe(fg);sync(i)});
     loadCounts();
   }catch(e){state.innerHTML='Не удалось загрузить арты. Репозиторий должен быть публичным, а в нём — папка <code>'+CONFIG.folder+'</code>.'}
 }
@@ -168,6 +202,51 @@ lb.querySelector('.nx').onclick=e=>{e.stopPropagation();step(1)};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+/* обои */
+const wp=new Image();wp.onload=()=>{document.documentElement.style.setProperty('--wp','url('+CONFIG.wallpaper+')');document.documentElement.classList.add('wp')};wp.src=CONFIG.wallpaper;
+
+/* стикеры: файлы лежат в папке stickers, расположение хранится в Supabase */
+const stk=document.createElement('div');stk.id='stk';document.body.appendChild(stk);
+const EDIT=/[?&#]edit\b/.test(location.search+location.hash);
+let sel=null,PW='';try{PW=sessionStorage.getItem('pw')||''}catch(e){}
+function place(e,o){e.style.left=o.x+'%';e.style.top=o.y+'px';e.style.width=o.w+'px';e.style.rotate=(o.r||0)+'deg'}
+function pick(e){if(sel)sel.classList.remove('sel');sel=e;if(e)e.classList.add('sel')}
+function mk(o){const e=new Image();e.className='stk';e.alt='';e.draggable=false;e.src='stickers/'+encodeURIComponent(o.f);e._o=o;place(e,o);stk.appendChild(e);if(EDIT)wire(e);return e}
+async function loadLayout(){if(!SB.url)return;try{const r=await fetch(SB.url+'/rest/v1/layout?select=data&id=eq.main',{headers:sbh()});const j=await r.json();if(j[0]&&j[0].data&&j[0].data.s)j[0].data.s.forEach(mk)}catch(e){}}
+function wire(e){e.addEventListener('pointerdown',ev=>{ev.preventDefault();pick(e);e.setPointerCapture(ev.pointerId);
+  const o=e._o,sx=ev.clientX,sy=ev.clientY,ox=o.x,oy=o.y,sc=scrollY,W=document.documentElement.clientWidth;
+  const mv=m=>{o.x=ox+(m.clientX-sx)/W*100;o.y=Math.max(0,oy+(m.clientY-sy)+(scrollY-sc));place(e,o)};
+  const up=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up)};
+  e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)})}
+async function tray(){const t=$('tr');
+  if(t.dataset.l!=='1'){t.dataset.l='1';t.textContent='Загружаю…';const{owner,repo}=detect();
+    try{const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/stickers${CONFIG.branch?'?ref='+CONFIG.branch:''}`);
+      const f=(await r.json()).filter(x=>x.type==='file'&&EXT.test(x.name));t.textContent='';
+      if(!f.length)t.textContent='Папка stickers пуста: загрузи туда стикеры';
+      f.forEach(x=>{const i=new Image();i.src=x.download_url;i.onclick=()=>{add(x.name);t.classList.remove('on')};t.appendChild(i)})}
+    catch(er){t.textContent='Не нашёл папку stickers в репозитории'}}
+  t.classList.toggle('on')}
+function add(f){pick(mk({f,x:50,y:Math.round(scrollY+innerHeight/2-70),w:150,r:0}))}
+async function save(){const b=$('sv');if(!SB.url){alert('Нужна база Supabase');return}
+  try{const r=await fetch(SB.url+'/rest/v1/rpc/save_layout',{method:'POST',headers:sbh(),body:JSON.stringify({pw:PW,d:{s:[...stk.children].map(e=>e._o)}})});
+    if((await r.json())===true){b.textContent='Сохранено';setTimeout(()=>b.textContent='Сохранить',1500)}
+    else{PW='';try{sessionStorage.removeItem('pw')}catch(e){}alert('Неверный пароль или функция save_layout не создана')}}
+  catch(e){alert('Не удалось сохранить')}}
+if(EDIT){
+  if(!PW){PW=prompt('Пароль редактора')||'';try{sessionStorage.setItem('pw',PW)}catch(e){}}
+  document.body.classList.add('edit');
+  document.body.insertAdjacentHTML('beforeend','<div id="tr"></div><div id="tb"><button id="ad">Добавить</button><button id="sm">Меньше</button><button id="bg">Больше</button><button id="rl">⟲</button><button id="rr">⟳</button><button id="dl">Удалить</button><button id="sv" class="pri">Сохранить</button><button id="ex">Выйти</button></div>');
+  $('ad').onclick=tray;
+  const ch=fn=>()=>{if(!sel)return;fn(sel._o);place(sel,sel._o)};
+  $('sm').onclick=ch(o=>o.w=Math.max(40,Math.round(o.w/1.15)));
+  $('bg').onclick=ch(o=>o.w=Math.min(700,Math.round(o.w*1.15)));
+  $('rl').onclick=ch(o=>o.r=(o.r||0)-10);
+  $('rr').onclick=ch(o=>o.r=(o.r||0)+10);
+  $('dl').onclick=()=>{if(sel){sel.remove();sel=null}};
+  $('sv').onclick=save;
+  $('ex').onclick=()=>{location.href=location.pathname};
+}
+loadLayout();
 load();
 </script>
 </body>
